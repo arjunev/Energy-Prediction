@@ -1,0 +1,367 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Train energy prediction model",
+			"type": "shell",
+			"command": "C:\\Program Files\\dotnet\\dotnet.exe",
+			"args": [
+				"tools\\EnergyPrediction.ModelTrainer\\bin\\Debug\\net10.0\\EnergyPrediction.ModelTrainer.dll",
+				"--building-id",
+				"1",
+				"--model",
+				"artifacts\\energy-consumption-model.zip"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Build EnergyPrediction solution",
+			"type": "shell",
+			"command": "C:\\Program Files\\dotnet\\dotnet.exe",
+			"args": [
+				"build",
+				"EnergyPrediction.sln"
+			],
+			"isBackground": false,
+			"problemMatcher": [
+				"$msCompile"
+			],
+			"group": "build"
+		},
+		{
+			"label": "Train energy prediction model",
+			"type": "shell",
+			"command": "C:\\Program Files\\dotnet\\dotnet.exe",
+			"args": [
+				"tools\\EnergyPrediction.ModelTrainer\\bin\\Debug\\net10.0\\EnergyPrediction.ModelTrainer.dll",
+				"--building-id",
+				"1",
+				"--model",
+				"artifacts\\energy-consumption-model.zip"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Build EnergyPrediction solution",
+			"type": "shell",
+			"command": "C:\\Program Files\\dotnet\\dotnet.exe",
+			"args": [
+				"build",
+				"EnergyPrediction.sln"
+			],
+			"isBackground": false,
+			"problemMatcher": [
+				"$msCompile"
+			],
+			"group": "build"
+		},
+		{
+			"label": "Train and evaluate energy model",
+			"type": "shell",
+			"command": "C:\\Program Files\\dotnet\\dotnet.exe",
+			"args": [
+				"tools\\EnergyPrediction.ModelTrainer\\bin\\Debug\\net10.0\\EnergyPrediction.ModelTrainer.dll",
+				"--building-id",
+				"1",
+				"--model",
+				"artifacts\\energy-consumption-model.zip"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Build EnergyPrediction solution",
+			"type": "shell",
+			"command": "C:\\Program Files\\dotnet\\dotnet.exe",
+			"args": [
+				"build",
+				"EnergyPrediction.sln"
+			],
+			"isBackground": false,
+			"problemMatcher": [
+				"$msCompile"
+			],
+			"group": "build"
+		},
+		{
+			"label": "Run energy prediction API",
+			"type": "shell",
+			"command": "C:\\Program Files\\dotnet\\dotnet.exe",
+			"args": [
+				"run",
+				"--no-build",
+				"--project",
+				"src/EnergyPrediction.API/EnergyPrediction.API.csproj",
+				"--urls",
+				"http://localhost:5055"
+			],
+			"isBackground": true,
+			"problemMatcher": [
+				"$msCompile"
+			],
+			"group": "build"
+		},
+		{
+			"label": "Smoke test prediction endpoint",
+			"type": "shell",
+			"command": "C:\\Windows\\System32\\curl.exe",
+			"args": [
+				"-sS",
+				"-i",
+				"-X",
+				"POST",
+				"http://localhost:5055/api/prediction/predict",
+				"-H",
+				"Content-Type: application/json",
+				"-d",
+				"{\"buildingId\":1,\"predictionTimestamp\":\"2026-11-28T12:00:00Z\",\"temperature\":24.5,\"humidity\":50,\"occupancy\":75,\"previousHourConsumptionKwh\":70.2,\"previousDaySameHourConsumptionKwh\":66.8}"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Build EnergyPrediction solution",
+			"type": "shell",
+			"command": "C:\\Program Files\\dotnet\\dotnet.exe",
+			"args": [
+				"build",
+				"EnergyPrediction.sln"
+			],
+			"isBackground": false,
+			"problemMatcher": [
+				"$msCompile"
+			],
+			"group": "build"
+		},
+		{
+			"label": "Run API model verification",
+			"type": "shell",
+			"command": "C:\\Program Files\\dotnet\\dotnet.exe",
+			"args": [
+				"run",
+				"--no-build",
+				"--no-launch-profile",
+				"--project",
+				"src/EnergyPrediction.API/EnergyPrediction.API.csproj",
+				"--urls",
+				"http://localhost:5056"
+			],
+			"isBackground": true,
+			"problemMatcher": [
+				"$msCompile"
+			],
+			"group": "build"
+		},
+		{
+			"label": "Build EnergyPrediction solution",
+			"type": "shell",
+			"command": "C:\\Program Files\\dotnet\\dotnet.exe",
+			"args": [
+				"build",
+				"EnergyPrediction.sln"
+			],
+			"isBackground": false,
+			"problemMatcher": [
+				"$msCompile"
+			],
+			"group": "build"
+		},
+		{
+			"label": "Run Phase 8 API",
+			"type": "shell",
+			"command": "C:\\Program Files\\dotnet\\dotnet.exe",
+			"args": [
+				"run",
+				"--no-build",
+				"--no-launch-profile",
+				"--project",
+				"src/EnergyPrediction.API/EnergyPrediction.API.csproj",
+				"--urls",
+				"http://localhost:5057"
+			],
+			"isBackground": true,
+			"problemMatcher": [
+				"$msCompile"
+			],
+			"group": "build"
+		},
+		{
+			"label": "Build React frontend",
+			"type": "shell",
+			"command": "C:\\Program Files\\nodejs\\npm.cmd",
+			"args": [
+				"--prefix",
+				"E:\\ACHU\\EnergyPrediction\\client",
+				"run",
+				"build"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Run React frontend",
+			"type": "shell",
+			"command": "C:\\Program Files\\nodejs\\npm.cmd",
+			"args": [
+				"--prefix",
+				"E:\\ACHU\\EnergyPrediction\\client",
+				"start"
+			],
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Build full application",
+			"type": "shell",
+			"command": "C:\\Program Files\\dotnet\\dotnet.exe",
+			"args": [
+				"build",
+				"EnergyPrediction.sln"
+			],
+			"isBackground": false,
+			"problemMatcher": [
+				"$msCompile"
+			],
+			"group": "build"
+		},
+		{
+			"label": "Build React frontend",
+			"type": "shell",
+			"command": "C:\\Program Files\\nodejs\\npm.cmd",
+			"args": [
+				"--prefix",
+				"E:\\ACHU\\EnergyPrediction\\client",
+				"run",
+				"build"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Build React frontend",
+			"type": "shell",
+			"command": "C:\\Program Files\\nodejs\\npm.cmd",
+			"args": [
+				"--prefix",
+				"E:\\ACHU\\EnergyPrediction\\client",
+				"run",
+				"build"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Build React frontend",
+			"type": "shell",
+			"command": "C:\\Program Files\\nodejs\\npm.cmd",
+			"args": [
+				"--prefix",
+				"E:\\ACHU\\EnergyPrediction\\client",
+				"run",
+				"build"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Build React frontend",
+			"type": "shell",
+			"command": "C:\\Program Files\\nodejs\\npm.cmd",
+			"args": [
+				"--prefix",
+				"E:\\ACHU\\EnergyPrediction\\client",
+				"run",
+				"build"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Verify React frontend",
+			"type": "shell",
+			"command": "C:\\Program Files\\nodejs\\npm.cmd",
+			"args": [
+				"--prefix",
+				"e:\\ACHU\\EnergyPrediction\\client",
+				"run",
+				"build"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Run Phase 11 API",
+			"type": "shell",
+			"command": "C:\\Program Files\\dotnet\\dotnet.exe",
+			"args": [
+				"run",
+				"--no-build",
+				"--no-launch-profile",
+				"--project",
+				"src/EnergyPrediction.API/EnergyPrediction.API.csproj",
+				"--urls",
+				"http://localhost:5120"
+			],
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Run Phase 11 React frontend",
+			"type": "shell",
+			"command": "C:\\Program Files\\nodejs\\npm.cmd",
+			"args": [
+				"--prefix",
+				"e:\\ACHU\\EnergyPrediction\\client",
+				"start"
+			],
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Verify Phase 12 React build",
+			"type": "shell",
+			"command": "C:\\Program Files\\nodejs\\npm.cmd",
+			"args": [
+				"--prefix",
+				"e:\\ACHU\\EnergyPrediction\\client",
+				"run",
+				"build"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Run application API on configured port",
+			"type": "shell",
+			"command": "C:\\Program Files\\dotnet\\dotnet.exe",
+			"args": [
+				"run",
+				"--no-build",
+				"--no-launch-profile",
+				"--project",
+				"src/EnergyPrediction.API/EnergyPrediction.API.csproj",
+				"--urls",
+				"http://localhost:5120"
+			],
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		}
+	]
+}
